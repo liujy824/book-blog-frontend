@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查看笔记 - 我的读书记录</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">📚 我的读书记录</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">书籍列表</a></li>
+                <li><a href="add-book.html">添加书籍</a></li>
+                <li><a href="add-note.html">添加笔记</a></li>
+                <li><a href="notes.html" class="active">查看笔记</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>我的读书笔记</h2>
+            <p>记录每一份阅读的感悟</p>
+        </div>
+
+        <div id="loading" class="loading">加载中...</div>
+        <div id="error" class="error" style="display: none;"></div>
+        
+        <div id="notes-container" class="notes-container">
+            <!-- 笔记卡片将在这里动态生成 -->
+        </div>
+
+        <div id="empty-state" class="empty-state" style="display: none;">
+            <p>📝 还没有任何读书笔记</p>
+            <a href="add-note.html" class="btn btn-primary">添加第一条笔记</a>
+        </div>
+    </main>
+
+    <script src="supabase-config.js"></script>
+    <script src="notes.js"></script>
+</body>
+</html>
+

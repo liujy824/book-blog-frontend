@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>添加书籍 - 我的读书记录</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">📚 我的读书记录</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">书籍列表</a></li>
+                <li><a href="add-book.html" class="active">添加书籍</a></li>
+                <li><a href="add-note.html">添加笔记</a></li>
+                <li><a href="notes.html">查看笔记</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>添加新书籍</h2>
+            <p>记录你想读或正在读的书</p>
+        </div>
+
+        <div class="form-container">
+            <form id="add-book-form" class="book-form">
+                <div class="form-group">
+                    <label for="book-name">书名 <span class="required">*</span></label>
+                    <input type="text" id="book-name" name="book_name" required placeholder="请输入书名">
+                </div>
+
+                <div class="form-group">
+                    <label for="author">作者 <span class="required">*</span></label>
+                    <input type="text" id="author" name="author" required placeholder="请输入作者姓名">
+                </div>
+
+                <div class="form-group">
+                    <label for="read-status">阅读状态 <span class="required">*</span></label>
+                    <select id="read-status" name="read_status" required>
+                        <option value="">请选择阅读状态</option>
+                        <option value="想读">想读</option>
+                        <option value="在读">在读</option>
+                        <option value="已读">已读</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">标签（可选）</label>
+                    <input type="text" id="tags" name="tags" placeholder="用逗号分隔多个标签，如：小说,悬疑,推理">
+                    <small class="form-hint">例如：小说,悬疑,推理,科幻</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">添加书籍</button>
+                    <a href="index.html" class="btn btn-secondary">取消</a>
+                </div>
+            </form>
+
+            <div id="success-message" class="success-message" style="display: none;">
+                <p>✅ 书籍添加成功！</p>
+                <a href="index.html">返回书籍列表</a>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+    </main>
+
+    <script src="supabase-config.js"></script>
+    <script src="add-book.js"></script>
+</body>
+</html>
+

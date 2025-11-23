@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的读书记录 - 首页</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">📚 我的读书记录</h1>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">书籍列表</a></li>
+                <li><a href="add-book.html">添加书籍</a></li>
+                <li><a href="add-note.html">添加笔记</a></li>
+                <li><a href="notes.html">查看笔记</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>我的书架</h2>
+            <p>记录每一本读过的书</p>
+        </div>
+
+        <div id="loading" class="loading">加载中...</div>
+        <div id="error" class="error" style="display: none;"></div>
+        
+        <div id="books-container" class="books-grid">
+            <!-- 书籍卡片将在这里动态生成 -->
+        </div>
+
+        <div id="empty-state" class="empty-state" style="display: none;">
+            <p>📖 还没有添加任何书籍</p>
+            <a href="add-book.html" class="btn btn-primary">添加第一本书</a>
+        </div>
+    </main>
+
+    <script src="supabase-config.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>读书笔记 - 我的读书记录</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">📚 我的读书记录</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">书籍列表</a></li>
+                <li><a href="add-book.html">添加书籍</a></li>
+                <li><a href="add-note.html" class="active">添加笔记</a></li>
+                <li><a href="notes.html">查看笔记</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h2>添加读书笔记</h2>
+            <p>记录你的阅读心得和感悟</p>
+        </div>
+
+        <div class="form-container">
+            <form id="add-note-form" class="book-form">
+                <div class="form-group">
+                    <label for="book-select">选择书籍 <span class="required">*</span></label>
+                    <select id="book-select" name="book_id" required>
+                        <option value="">请选择书籍</option>
+                        <!-- 书籍选项将动态加载 -->
+                    </select>
+                    <div id="book-loading" class="loading-small">加载书籍列表...</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="note-content">笔记内容</label>
+                    <textarea id="note-content" name="note_content" rows="8" placeholder="写下你的读书笔记、心得、感悟..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">保存笔记</button>
+                    <a href="index.html" class="btn btn-secondary">取消</a>
+                </div>
+            </form>
+
+            <div id="success-message" class="success-message" style="display: none;">
+                <p>✅ 笔记保存成功！</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                    <a href="notes.html">查看所有笔记</a>
+                    <a href="index.html">返回书籍列表</a>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+    </main>
+
+    <script src="supabase-config.js"></script>
+    <script src="add-note.js"></script>
+</body>
+</html>
+
